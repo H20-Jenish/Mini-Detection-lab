@@ -11,7 +11,8 @@ The lab is centered around a **pfSense** router/firewall, which manages traffic 
 | WAN                      | External network (Internet)       | Kali Linux (Attacker)                                    |
 | FIREWALL    | Network perimeter & segmentation  | pfSense                                                  |
 | ADMIN_ZONE  | Management & Administrative tasks | Windows 10 Pro (AD_WRK-01), Windows AD Server 2022 (AD-SRV)          |
-| DMZ_ZONE  | Public-facing services            | Windows IIS Server 2022, VLPE (Vulnerable Web applications) |
+
+| DMZ_ZONE  | Public-facing services            | Windows IIS Server 2022, VLPE (Vulnerable Web applications), Keycloak (IAM/SSO) |
 | SOC_ZONE   | Security monitoring tools  | Wazuh (wazuh-siem)                     |
 
 ---
@@ -30,7 +31,13 @@ The administrative backbone of the lab, responsible for user management, domain 
 - **Windows IIS Server 2022**: A modern Windows target hosting an ASPX web application. Ideal for testing SQLi, XSS, and web-shell uploads.
 - **VLPE (Vulnerable Labs)**: A dedicated host for various vulnerable web applications including DVWA, Mutillidae, WebGoat, bWAPP, Juice-Shop, and Wordpress.
 
-### 4. The Defensive Stack (SOC_ZONE)
+
+### 4. Keycloak (IAM/SSO Server)
+**Deployed in DMZ_ZONE**, Keycloak serves as the Identity and Access Management (IAM) solution, providing Single Sign-On (SSO), multi-factor authentication, and identity federation for the lab environment.
+- **Role**: Centralized authentication provider and identity broker.
+- **Use Cases**: Testing OAuth 2.0/OIDC flows, SSO implementations, identity provider (IdP) configurations, and authentication bypass techniques.
+- **Access**: Web Admin Console and user login pages for testing integrated services.
+### 5. The Defensive Stack (SOC_ZONE)
 - **Wazuh**: Acts as the SIEM/XDR, collecting logs and monitoring host integrity across all zones using open-source Wazuh Agent with centralized management via web portal.
 
 ---
@@ -38,11 +45,11 @@ The administrative backbone of the lab, responsible for user management, domain 
 ## 🔐 Access & Configuration Summary
 
 ### Gateway & Core Services
-- **pfSense**: `192.168.86.132` (WAN-IP)
+- **pfSense**: `192.168.139.135` (WAN-IP)
   - *Web Portal*: `10443`
   - *SSH*: `1022` (Key-based auth from AD_WRK)
 - **AD-SRV**: `192.168.20.11`
-  - *SSH*: `2020` (Key-based) | *RPC*: `135` | *SMB*: `445` | *LDAP*: `389`
+  - *SSH*: `2020` (Key-based) | *RPC*: `135` | *SMB*: `445` | *LDAP*: `389/636` | *DNS*: `53`
 - **AD-WRK-01**: `192.168.20.25`
   - *Admin computer for management*
 ### DMZ Services
@@ -51,8 +58,10 @@ The administrative backbone of the lab, responsible for user management, domain 
 - **VLPE (Labs)**: `192.168.50.101`
   - *SSH*: `2121` (Key-based)
   - *Vulnerable Apps*: DVWA (`1335`), Mutillidae (`1336`), WebGoat (`1337`), bWAPP (`8080`), Juice-Shop (`3000`), Ninjas AppSec (`8899`), Wordpress (`8800`)
+- **Keycloak**: `192.168.50.51`
+  - *SSH*: `2222` (Key-based) | *Admin Console*: `443`
 
-### SOC & IR
+### SOC
 - **wazuh-siem**: `192.168.130.11`
   - *SSH*: `2022` (Key-based) | *Wazuh Web Portal*: `443` | *Wazuh Ports*: `1514/1515/1517`
 
