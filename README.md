@@ -26,17 +26,17 @@ The administrative backbone of the lab, responsible for user management, domain 
 - **Windows Server (AD_SRV)**: Active Directory Domain Controller managing users, groups, policies, and authentication.
 - **Windows 10 Pro (AD-WRK-01)**: Admin`s workstation for managing the AD infrastructure and deploying configurations.
 
-### 3. The Targets
+### 3. The Targets (DMZ_ZONE)
 - **Windows IIS Server 2022**: A modern Windows target hosting an ASPX web application. Ideal for testing SQLi, XSS, and web-shell uploads.
 - **VLPE (Vulnerable Labs)**: A dedicated host for various vulnerable web applications including DVWA, Mutillidae, WebGoat, bWAPP, Juice-Shop, and Wordpress.
-
 
 ### 4. Keycloak (IAM/SSO Server)
 **Deployed in DMZ_ZONE**, Keycloak serves as the Identity and Access Management (IAM) solution, providing Single Sign-On (SSO), multi-factor authentication, and identity federation for the lab environment.
 - **Role**: Centralized authentication provider and identity broker.
 - **Use Cases**: Testing OAuth 2.0/OIDC flows, SSO implementations, identity provider (IdP) configurations, and authentication bypass techniques.
 - **Access**: Web Admin Console and user login pages for testing integrated services.
-### 5. The Defensive Stack (SOC_ZONE)
+
+### 5. The Defense (SOC_ZONE)
 - **Wazuh**: Acts as the SIEM/XDR, collecting logs and monitoring host integrity across all zones using open-source Wazuh Agent with centralized management via web portal.
 
 ---
