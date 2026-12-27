@@ -92,7 +92,7 @@ To allow external hosts (such as the **Kali Linux** machine on the WAN side) to 
 
  **Note:** Ensure the corresponding *WAN firewall rulez* is configured to allow incoming traffic to the HAProxy frontend port, while keeping direct access to the internal `DMZ_ZONE` subnet restricted.
 
- ![Traffic-to-web-sites](Images\Image9.png)
+ ![Traffic-to-web-sites](Images/Image9.png)
 
 ---
 
