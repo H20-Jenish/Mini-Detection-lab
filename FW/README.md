@@ -9,7 +9,7 @@ The lab is segmented into three internal zones behind pfSense, with an external 
 * **DMZ_ZONE (`VMnet3`):** `IIS Server` (`192.168.50.11`), `VLPE Server` (`192.168.50.101`), `Keycloak Server` (`192.168.50.51`)
 * **SOC_ZONE (`VMnet5`):** `SOC-WZH` (`192.168.130.11`)
 
-![Layout](..\Labs_layout.svg)
+![Layout](../Labs_layout.svg)
 
 ---
 
@@ -17,7 +17,7 @@ The lab is segmented into three internal zones behind pfSense, with an external 
 
 **Step 1:** Assign **2 vCPUs**, **8 GB of memory**, **60 GB of storage**, and at least **2 virtual network adapters** (as shown in the below screenshot).
 
-![VM Configuration](Images\Image1.png)
+![VM Configuration](Images/Image1.png)
 
 **Step 2:** Start the virtual machine and follow the on-screen installation prompts.
 
@@ -34,13 +34,13 @@ The lab is segmented into three internal zones behind pfSense, with an external 
 
 **Step 4:** Open a web browser, navigate to `https://192.168.1.1`, and log in using the default credentials (`admin` / `pfsense`).
 
-![Initial Setup](Images\Image2.png)
+![Initial Setup](Images/Image2.png)
 
 **Step 5:** Follow the initial setup wizard to change the default LAN network (`192.168.1.0/24`) to your desired IP range and set a new password for the `admin` account. Once finished, click **Reload** so the settings take effect, then close the browser tab.
 
 **Step 6:** Open a new tab, navigate to `https://192.168.20.1`, and log in with the username `admin` and the new password you set in Step 5.
 
-![Complete Setup](Images\Image3.png)
+![Complete Setup](Images/Image3.png)
 
 **Step 7:** Apply the following changes to harden the firewall's security:
 
@@ -93,6 +93,7 @@ To allow external hosts (such as the **Kali Linux** machine on the WAN side) to 
  **Note:** Ensure the corresponding *WAN firewall rulez* is configured to allow incoming traffic to the HAProxy frontend port, while keeping direct access to the internal `DMZ_ZONE` subnet restricted.
 
  ![Traffic-to-web-sites](Images\Image9.png)
+
 ---
 
 ## Firewall Configurations & Rules
