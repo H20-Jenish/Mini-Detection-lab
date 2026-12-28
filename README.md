@@ -9,10 +9,10 @@ The lab is centered around a **pfSense** router/firewall, which manages traffic 
 | Zone           | Description                       | Key Assets                                                              |
 | :------------- | :-------------------------------- | :---------------------------------------------------------------------- |
 | WAN                      | External network (Internet)       | Kali Linux (Attacker)                                    |
-| FIREWALL    | Network perimeter & segmentation  | pfSense                                                  |
-| ADMIN_ZONE  | Management & Administrative tasks | Windows 10 Pro (AD_WRK-01), Windows AD Server 2022 (AD-SRV)          |
-| DMZ_ZONE  | Public-facing services            | Windows IIS Server 2022, VLPE (Vulnerable Web applications), Keycloak (IAM/SSO) |
-| SOC_ZONE   | Security monitoring tools  | Wazuh (wazuh-siem)                     |
+| FIREWALL    | Network perimeter & segmentation  | [pfSense](FW/README.md)                                                  |
+| ADMIN_ZONE  | Management & Administrative tasks | [AD-WRK-01](AD_Zone/AD-WRK-01/README.md), [AD-SRV](AD_Zone/AD-SRV/README.md)          |
+| DMZ_ZONE  | Public-facing services            | [IIS Server](DMZ_Zone/IIS-SRV/README.md), [VLPE](DMZ_Zone/VLPE-SRV/README.md), [Keycloak](DMZ_Zone/Keycloak-SRV/README.md) |
+| SOC_ZONE   | Security monitoring tools  | [Wazuh](SOC_Zone/README.md)                     |
 
 ---
 
